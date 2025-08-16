@@ -1,0 +1,446 @@
+{
+  "experimental": {
+    "clash_api": {
+      "external_controller": "",
+      "secret": ""
+    },
+    "debug": {
+      "max_threads": null,
+      "panic_on_fault": false,
+      "listen": null
+    },
+    "cache_file": {
+      "enabled": false,
+      "path": "",
+      "store_fakeip": true
+    }
+  },
+  "log": {
+    "disabled": false,
+    "level": "info",
+    "output": "",
+    "timestamp": true
+  },
+  "ntp": {
+    "enabled": false,
+    "server": "time.apple.com",
+    "server_port": 123,
+    "interval": "12h"
+  },
+  "dns": {
+    "final": "dns_proxy_out",
+    "servers": [
+      {
+        "tag": "local",
+        "type": "local"
+      },
+      {
+        "tag": "dhcp://auto",
+        "type": "dhcp"
+      },
+      {
+        "tag": "udp://8.8.8.8",
+        "type": "udp",
+        "server": "8.8.8.8",
+        "server_port": 53
+      },
+      {
+        "tag": "udp://223.6.6.6",
+        "type": "udp",
+        "server": "223.6.6.6",
+        "server_port": 53
+      },
+      {
+        "tag": "https://1.1.1.1/dns-query",
+        "type": "https",
+        "server": "1.1.1.1",
+        "server_port": 443,
+        "path": "/dns-query"
+      },
+      {
+        "tag": "https://dns.google/dns-query",
+        "type": "https",
+        "server": "dns.google",
+        "server_port": 443,
+        "domain_resolver": "dns_resolver_out",
+        "path": "/dns-query"
+      },
+      {
+        "tag": "detour:https://1.1.1.1/dns-query",
+        "type": "https",
+        "server": "1.1.1.1",
+        "server_port": 443,
+        "detour": "urltest_out",
+        "path": "/dns-query"
+      },
+      {
+        "tag": "detour:https://dns.google/dns-query",
+        "type": "https",
+        "server": "dns.google",
+        "server_port": 443,
+        "domain_resolver": "dns_resolver_out",
+        "detour": "urltest_out",
+        "path": "/dns-query"
+      },
+      {
+        "tag": "dns_block_out",
+        "type": "predefined",
+        "rcode": "NOERROR"
+      },
+      {
+        "tag": "dns_outbound_out",
+        "type": "batch",
+        "servers": [
+          "local",
+          "dhcp://auto",
+          "udp://8.8.8.8",
+          "udp://223.6.6.6"
+        ]
+      },
+      {
+        "tag": "dns_direct_out",
+        "type": "batch",
+        "servers": [
+          "local",
+          "dhcp://auto",
+          "udp://8.8.8.8",
+          "udp://223.6.6.6"
+        ]
+      },
+      {
+        "tag": "dns_proxy_out",
+        "type": "batch",
+        "servers": [
+          "detour:https://1.1.1.1/dns-query",
+          "detour:https://dns.google/dns-query"
+        ]
+      },
+      {
+        "tag": "dns_resolver_out",
+        "type": "batch",
+        "servers": [
+          "local",
+          "dhcp://auto",
+          "https://1.1.1.1/dns-query",
+          "udp://223.6.6.6"
+        ]
+      }
+    ],
+    "rules": [
+      {
+        "domain_suffix": [
+          "o4508911573663744.ingest.sentry.io"
+        ],
+        "server": "dns_direct_out",
+        "client_subnet": "113.87.248.114",
+        "name": "direct[karing][dns]",
+        "rewrite_ttl": 43200
+      },
+      {
+        "domain_suffix": [
+          "speed.cloudflare.com"
+        ],
+        "server": "dns_proxy_out",
+        "name": "proxy[karing][dns]",
+        "rewrite_ttl": 43200
+      },
+      {
+        "domain_suffix": [
+          "karing.app"
+        ],
+        "server": "dns_proxy_out",
+        "name": "proxy[karing][dns]",
+        "rewrite_ttl": 43200
+      },
+      {
+        "domain_suffix": [
+          "okx.com",
+          "okx.com.cn",
+          "okx.me",
+          "okx.org",
+          "okx.net",
+          "binance.com",
+          "binance.com.cn",
+          "binance.net",
+          "binance.org",
+          "douyin.com",
+          "douyinpic.com",
+          "douyinvod.com",
+          "douyinlive.com",
+          "douyincdn.com",
+          "douyinfe.com",
+          "douyin.com.cn",
+          "kuaishou.com",
+          "kuaishoucdn.com",
+          "kuaishou.net",
+          "kuaishou.com.cn",
+          "wechat.com",
+          "weixin.com",
+          "weixin.qq.com",
+          "qq.com",
+          "qq.com.cn",
+          "qq.net",
+          "qq.org",
+          "fuyu.com",
+          "fuyu.com.cn",
+          "fuyu.net",
+          "fuyu.org",
+          "kugou.com",
+          "kugou.com.cn",
+          "kugou.net",
+          "kugou.org",
+          "qqmusic.com",
+          "qqmusic.com.cn",
+          "qqmusic.net",
+          "qqmusic.org",
+          "meituan.com",
+          "meituan.com.cn",
+          "meituan.net",
+          "meituan.org",
+          "ford.com",
+          "ford.com.cn",
+          "ford.net",
+          "ford.org",
+          "fordpass.com",
+          "fordpass.com.cn",
+          "fordpass.net",
+          "fordpass.org"
+        ],
+        "server": "dns_direct_out",
+        "name": "direct[apps][dns]",
+        "rewrite_ttl": 43200
+      },
+      {
+        "rule_set": [
+          "geosite:cn"
+        ],
+        "server": "dns_direct_out",
+        "client_subnet": "113.87.248.114",
+        "name": "cn[geosite][dns]",
+        "rewrite_ttl": 43200
+      }
+    ],
+    "strategy": "ipv6_only",
+    "independent_cache": true,
+    "cache_capacity": 1024
+  },
+  "inbounds": [
+    {
+      "type": "mixed",
+      "tag": "mixed_in_direct",
+      "set_system_proxy": false,
+      "listen": "127.0.0.1",
+      "listen_port": 3065
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed_in_proxy",
+      "set_system_proxy": false,
+      "listen": "127.0.0.1",
+      "listen_port": 3066
+    },
+    {
+      "type": "mixed",
+      "tag": "mixed_in_rule",
+      "set_system_proxy": false,
+      "listen": "127.0.0.1",
+      "listen_port": 3067
+    }
+  ],
+  "outbounds": [
+    {
+      "server": "107.172.79.65",
+      "server_port": 26463,
+      "tag": "Hy2-nord",
+      "type": "hysteria2",
+      "password": "goodluck123...",
+      "tls": {
+        "enabled": true,
+        "server_name": "www.bing.com",
+        "insecure": true
+      }
+    },
+    {
+      "type": "urltest",
+      "tag": "urltest_out",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": "8h",
+      "interrupt_exist_connections": false,
+      "idle_timeout": "8h",
+      "outbounds": [
+        "Hy2-nord"
+      ]
+    },
+    {
+      "type": "direct",
+      "tag": "direct_out"
+    },
+    {
+      "type": "block",
+      "tag": "block_out"
+    },
+    {
+      "type": "dns",
+      "tag": "dns_out"
+    }
+  ],
+  "route": {
+    "final": "urltest_out",
+    "find_process": false,
+    "auto_detect_interface": false,
+    "default_domain_resolver": {
+      "server": "dns_outbound_out",
+      "rewrite_ttl": 43200,
+      "strategy": "ipv6_only"
+    },
+    "rules": [
+      {
+        "inbound": [
+          "mixed_in_rule"
+        ],
+        "action": "sniff"
+      },
+      {
+        "inbound": [
+          "mixed_in_direct"
+        ],
+        "action": "sniff"
+      },
+      {
+        "inbound": [
+          "mixed_in_proxy"
+        ],
+        "action": "sniff"
+      },
+      {
+        "inbound": [
+          "mixed_in_direct"
+        ],
+        "outbound": "direct_out",
+        "name": "direct[all]"
+      },
+      {
+        "inbound": [
+          "mixed_in_proxy"
+        ],
+        "outbound": "urltest_out",
+        "name": "proxy[all]"
+      },
+      {
+        "domain_suffix": [
+          "o4508911573663744.ingest.sentry.io"
+        ],
+        "outbound": "direct_out",
+        "name": "direct[karing]"
+      },
+      {
+        "domain_suffix": [
+          "speed.cloudflare.com"
+        ],
+        "outbound": "urltest_out",
+        "name": "current[karing]"
+      },
+      {
+        "domain_suffix": [
+          "karing.app"
+        ],
+        "outbound": "direct_out",
+        "name": "direct[karing]"
+      },
+      {
+        "domain_suffix": [
+          "okx.com",
+          "okx.com.cn",
+          "okx.me",
+          "okx.org",
+          "okx.net",
+          "binance.com",
+          "binance.com.cn",
+          "binance.net",
+          "binance.org",
+          "douyin.com",
+          "douyinpic.com",
+          "douyinvod.com",
+          "douyinlive.com",
+          "douyincdn.com",
+          "douyinfe.com",
+          "douyin.com.cn",
+          "kuaishou.com",
+          "kuaishoucdn.com",
+          "kuaishou.net",
+          "kuaishou.com.cn",
+          "wechat.com",
+          "weixin.com",
+          "weixin.qq.com",
+          "qq.com",
+          "qq.com.cn",
+          "qq.net",
+          "qq.org",
+          "fuyu.com",
+          "fuyu.com.cn",
+          "fuyu.net",
+          "fuyu.org",
+          "kugou.com",
+          "kugou.com.cn",
+          "kugou.net",
+          "kugou.org",
+          "qqmusic.com",
+          "qqmusic.com.cn",
+          "qqmusic.net",
+          "qqmusic.org",
+          "meituan.com",
+          "meituan.com.cn",
+          "meituan.net",
+          "meituan.org",
+          "ford.com",
+          "ford.com.cn",
+          "ford.net",
+          "ford.org",
+          "fordpass.com",
+          "fordpass.com.cn",
+          "fordpass.net",
+          "fordpass.org"
+        ],
+        "outbound": "direct_out",
+        "name": "direct[apps]"
+      },
+      {
+        "rule_set": [
+          "geosite:cn"
+        ],
+        "outbound": "direct_out",
+        "name": "cn[geosite]"
+      },
+      {
+        "rule_set": [
+          "geoip:cn"
+        ],
+        "outbound": "direct_out",
+        "name": "cn[geoip]"
+      },
+      {
+        "ip_is_private": true,
+        "outbound": "direct_out",
+        "name": "ip_is_private"
+      }
+    ],
+    "rule_set": [
+      {
+        "tag": "geosite:cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://github.com/KaringX/karing-ruleset/raw/sing/geo/geosite/cn.srs",
+        "path": "flutter_assets/assets/datas/geosite/cn.srs",
+        "download_detour": "urltest_out"
+      },
+      {
+        "tag": "geoip:cn",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://github.com/KaringX/karing-ruleset/raw/sing/geo/geoip/cn.srs",
+        "path": "flutter_assets/assets/datas/geoip/cn.srs",
+        "download_detour": "urltest_out"
+      }
+    ]
+  }
+}
